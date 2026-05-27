@@ -1,0 +1,62 @@
+syntax = "proto3";
+package polylink.compute.v1;
+
+message SignalData {
+  int32 length = 1;
+  int32 sample_rate = 2;
+  repeated float samples = 3 [packed = true];
+}
+
+message CreateSignalRequest {
+  int32 length = 1;
+  int32 sample_rate = 2;
+}
+
+message LowPassRequest {
+  SignalData signal = 1;
+  float cutoff = 2;
+}
+
+message HighPassRequest {
+  SignalData signal = 1;
+  float cutoff = 2;
+}
+
+message GenerateSineRequest {
+  int32 length = 1;
+  int32 sample_rate = 2;
+  float frequency = 3;
+  float amplitude = 4;
+}
+
+message BandpassRequest {
+  SignalData signal = 1;
+  float low_cutoff = 2;
+  float high_cutoff = 3;
+}
+
+message MovingAverageRequest {
+  SignalData signal = 1;
+  int32 window_size = 2;
+}
+
+message ConvolveRequest {
+  SignalData a = 1;
+  SignalData b = 2;
+}
+
+message FftResult {
+  repeated float real = 1 [packed = true];
+  repeated float imag = 2 [packed = true];
+}
+
+service SignalService {
+  rpc Create(CreateSignalRequest) returns (SignalData);
+  rpc LowPass(LowPassRequest) returns (SignalData);
+  rpc HighPass(HighPassRequest) returns (SignalData);
+  rpc GenerateSine(GenerateSineRequest) returns (SignalData);
+  rpc Fft(SignalData) returns (FftResult);
+  rpc Bandpass(BandpassRequest) returns (SignalData);
+  rpc MovingAverage(MovingAverageRequest) returns (SignalData);
+  rpc Convolve(ConvolveRequest) returns (SignalData);
+}

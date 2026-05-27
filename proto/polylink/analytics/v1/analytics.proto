@@ -1,0 +1,43 @@
+syntax = "proto3";
+package polylink.analytics.v1;
+
+import "polylink/compute/v1/matrix.proto";
+import "polylink/compute/v1/signal.proto";
+
+message MatrixAnalysis {
+  double mean = 1;
+  double median = 2;
+  double stddev = 3;
+  double min = 4;
+  double max = 5;
+  double determinant = 6;
+  double trace = 7;
+  int32 rows = 8;
+  int32 cols = 9;
+}
+
+message SignalAnalysis {
+  double mean = 1;
+  double stddev = 2;
+  double min = 3;
+  double max = 4;
+  double rms = 5;
+  double snr_estimate = 6;
+  int32 length = 7;
+}
+
+message CorrelationRequest {
+  polylink.compute.v1.MatrixData a = 1;
+  polylink.compute.v1.MatrixData b = 2;
+}
+
+message CorrelationResponse {
+  double pearson_r = 1;
+  string interpretation = 2;
+}
+
+service AnalyticsService {
+  rpc AnalyzeMatrix(polylink.compute.v1.MatrixData) returns (MatrixAnalysis);
+  rpc AnalyzeSignal(polylink.compute.v1.SignalData) returns (SignalAnalysis);
+  rpc PearsonCorrelation(CorrelationRequest) returns (CorrelationResponse);
+}

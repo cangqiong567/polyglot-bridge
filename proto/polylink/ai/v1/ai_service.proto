@@ -1,0 +1,29 @@
+syntax = "proto3";
+package polylink.ai.v1;
+
+import "polylink/compute/v1/image.proto";
+import "polylink/compute/v1/signal.proto";
+
+message ClassifyImageRequest {
+  polylink.compute.v1.ImageData image = 1;
+}
+
+message ClassifyImageResponse {
+  repeated string labels = 1;
+  repeated float confidences = 2;
+}
+
+message AnalyzeSignalRequest {
+  polylink.compute.v1.SignalData signal = 1;
+}
+
+message AnalyzeSignalResponse {
+  bool anomaly_detected = 1;
+  float anomaly_score = 2;
+  string description = 3;
+}
+
+service AIService {
+  rpc ClassifyImage(ClassifyImageRequest) returns (ClassifyImageResponse);
+  rpc AnalyzeSignal(AnalyzeSignalRequest) returns (AnalyzeSignalResponse);
+}

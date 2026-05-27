@@ -1,0 +1,67 @@
+syntax = "proto3";
+package polylink.compute.v1;
+
+message MatrixData {
+  int32 rows = 1;
+  int32 cols = 2;
+  repeated float data = 3 [packed = true];
+}
+
+message CreateMatrixRequest {
+  int32 rows = 1;
+  int32 cols = 2;
+  optional float fill_value = 3;
+}
+
+message MatrixMultiplyRequest {
+  MatrixData a = 1;
+  MatrixData b = 2;
+}
+
+message MatrixBinaryOpRequest {
+  MatrixData a = 1;
+  MatrixData b = 2;
+}
+
+message MatrixTransposeRequest {
+  MatrixData input = 1;
+}
+
+message FillMatrixRequest {
+  MatrixData matrix = 1;
+  float value = 2;
+}
+
+message MatrixTraceRequest {
+  MatrixData matrix = 1;
+}
+
+message MatrixDeterminantRequest {
+  MatrixData matrix = 1;
+}
+
+message MatrixInverseRequest {
+  MatrixData input = 1;
+}
+
+message HadamardRequest {
+  MatrixData a = 1;
+  MatrixData b = 2;
+}
+
+message ScalarResult {
+  float value = 1;
+}
+
+service MatrixService {
+  rpc Create(CreateMatrixRequest) returns (MatrixData);
+  rpc Multiply(MatrixMultiplyRequest) returns (MatrixData);
+  rpc Add(MatrixBinaryOpRequest) returns (MatrixData);
+  rpc Subtract(MatrixBinaryOpRequest) returns (MatrixData);
+  rpc Transpose(MatrixTransposeRequest) returns (MatrixData);
+  rpc Fill(FillMatrixRequest) returns (MatrixData);
+  rpc Trace(MatrixTraceRequest) returns (ScalarResult);
+  rpc Determinant(MatrixDeterminantRequest) returns (ScalarResult);
+  rpc Inverse(MatrixInverseRequest) returns (MatrixData);
+  rpc Hadamard(HadamardRequest) returns (MatrixData);
+}

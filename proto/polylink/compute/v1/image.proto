@@ -1,0 +1,58 @@
+syntax = "proto3";
+package polylink.compute.v1;
+
+message ImageData {
+  int32 width = 1;
+  int32 height = 2;
+  repeated float pixels = 3 [packed = true];
+}
+
+message CreateImageRequest {
+  int32 width = 1;
+  int32 height = 2;
+}
+
+message ResizeRequest {
+  ImageData image = 1;
+  int32 new_width = 2;
+  int32 new_height = 3;
+}
+
+message Conv2DRequest {
+  ImageData image = 1;
+  repeated float kernel = 2 [packed = true];
+  int32 kernel_rows = 3;
+  int32 kernel_cols = 4;
+}
+
+message ThresholdRequest {
+  ImageData image = 1;
+  float threshold = 2;
+}
+
+message FlipRequest {
+  ImageData image = 1;
+  int32 direction = 2;  // 0 = horizontal, 1 = vertical
+}
+
+message RotateRequest {
+  ImageData image = 1;
+  float angle_deg = 2;
+}
+
+message AdjustBrightnessRequest {
+  ImageData image = 1;
+  float brightness = 2;  // additive (-1 to 1)
+  float contrast = 3;    // multiplicative (0+)
+}
+
+service ImageService {
+  rpc Create(CreateImageRequest) returns (ImageData);
+  rpc Resize(ResizeRequest) returns (ImageData);
+  rpc Conv2D(Conv2DRequest) returns (ImageData);
+  rpc ApplyThreshold(ThresholdRequest) returns (ImageData);
+  rpc HistogramEqualize(ImageData) returns (ImageData);
+  rpc Flip(FlipRequest) returns (ImageData);
+  rpc Rotate(RotateRequest) returns (ImageData);
+  rpc AdjustBrightness(AdjustBrightnessRequest) returns (ImageData);
+}
